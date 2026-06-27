@@ -1,4 +1,4 @@
-import 'package:alera_ua/router/app_router.dart';
+import 'package:alera_ua/common/router/app_router.dart';
 import 'package:flutter/material.dart';
 
 class AleraUaApp extends StatelessWidget {
