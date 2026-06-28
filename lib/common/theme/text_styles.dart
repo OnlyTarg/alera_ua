@@ -26,4 +26,16 @@ abstract final class TextStyles {
     fontWeight: FontWeight.w400,
     color: AppColors.regionSubtitleTextColor,
   );
+
+  static TextStyle searchHint = GoogleFonts.kameron(
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    color: AppColors.searchHintTextColor,
+  );
+
+  static TextStyle searchItemsHint = GoogleFonts.kameron(
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    color: Colors.black,
+  );
 }

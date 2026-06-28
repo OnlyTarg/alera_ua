@@ -14,7 +14,9 @@ abstract final class AppColors {
   static const buttonTextColor = Color(0xFF1E1E1E);
   static const regionTitleTextColor = Color(0xFF555555);
   static const regionSubtitleTextColor = Color(0xFFFF6060);
+  static const searchHintTextColor = Color(0xFF5D5D5D);
 
   static const buttonIconColor = Color(0xFF1E1E1E);
   static const regionIconColor = Color(0xFFFF6060);
+  static const searchIconColor = Color(0xFF1D3158);
 }
