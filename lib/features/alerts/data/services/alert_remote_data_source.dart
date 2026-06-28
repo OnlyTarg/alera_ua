@@ -8,11 +8,15 @@ class AlertRemoteDataSource {
   final Dio _dio;
 
   Future<ActiveAlertDto> getActiveAlerts() async {
-    final response = await _dio.get(
+    final response = await _dio.get<Map<String, dynamic>>(
       '/v1/alerts/active.json',
       queryParameters: {'token': ApiConstants.apiToken},
     );
-    print(response.data);
-    return ActiveAlertDto.fromJson(response.data as Map<String, dynamic>);
+
+    if (response.data == null) {
+      throw Exception('Response body is empty');
+    }
+
+    return ActiveAlertDto.fromJson(response.data!);
   }
 }

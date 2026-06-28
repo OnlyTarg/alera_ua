@@ -13,9 +13,7 @@ class AlertsMapCubit extends Cubit<AlertsMapState> {
     try {
       final result = await _alertsRepository.getActiveAlerts();
       emit(AlertsLoaded(activeAlerts: result.alerts));
-    } catch (e, s) {
-      print(e);
-      print(s);
+    } catch (e) {
       emit(AlertsError(errorMessage: e.toString()));
     }
   }
