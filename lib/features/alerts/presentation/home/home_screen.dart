@@ -1,3 +1,4 @@
+import 'package:alera_ua/common/constants/app_durations.dart';
 import 'package:alera_ua/common/router/router_paths.dart';
 import 'package:alera_ua/common/theme/app_colors.dart';
 import 'package:alera_ua/common/theme/app_elevations.dart';
@@ -33,20 +34,46 @@ class HomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: AppSpacing.lg,
             children: [
-              HomeButton(
-                labelText: 'Alerts Map',
-                buttonIcon: Icon(Icons.map_outlined),
-                onPressed: () => context.goNamed(RouterPaths.map),
+              HomeAppearAnimation(
+                child: HomeButton(
+                  labelText: 'Alerts Map',
+                  buttonIcon: Icons.map_outlined,
+                  onPressed: () => context.goNamed(RouterPaths.map),
+                ),
               ),
-              HomeButton(
-                labelText: 'Region Alerts',
-                buttonIcon: Icon(Icons.location_city),
-                onPressed: () => context.goNamed(RouterPaths.region),
+              HomeAppearAnimation(
+                child: HomeButton(
+                  labelText: 'Region Alerts',
+                  buttonIcon: Icons.location_city,
+                  onPressed: () => context.goNamed(RouterPaths.region),
+                ),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class HomeAppearAnimation extends StatelessWidget {
+  const HomeAppearAnimation({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: .9, end: 1),
+      duration: AppDurations.large,
+      curve: Curves.easeOut,
+      builder: (_, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.scale(scale: value, child: child),
+        );
+      },
+      child: child,
     );
   }
 }
@@ -59,7 +86,7 @@ class HomeButton extends StatelessWidget {
     super.key,
   });
   final String labelText;
-  final Icon buttonIcon;
+  final IconData buttonIcon;
   final VoidCallback onPressed;
 
   @override
@@ -73,7 +100,7 @@ class HomeButton extends StatelessWidget {
         elevation: AppElevations.md,
         iconColor: AppColors.buttonIconColor,
       ),
-      icon: buttonIcon,
+      icon: Icon(buttonIcon),
       label: Text(labelText, style: TextStyles.buttonLabel),
     );
   }

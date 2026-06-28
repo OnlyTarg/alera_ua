@@ -11,7 +11,6 @@ abstract final class AppColors {
   static const safeGradientMapBackgroundTopColor = Color(0xFF01A558);
   static const safeGradientMapBackgroundBottomColor = Color(0xFF7AFC68);
 
-  static const appBarInitColor = Color(0xFFACDCF7);
   static const regionCardColor = Color(0xFFC4E6F9);
   static const buttonHomeBackgroundColor = Color(0xFFFFFFFF);
 

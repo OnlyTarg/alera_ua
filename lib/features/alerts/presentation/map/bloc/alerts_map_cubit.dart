@@ -8,13 +8,15 @@ class AlertsMapCubit extends Cubit<AlertsMapState> {
   final AlertsRepository _alertsRepository;
 
   Future<void> loadActiveAlerts() async {
+    if (state is AlertsLoading) return;
+
     emit(AlertsLoading());
 
     try {
       final result = await _alertsRepository.getActiveAlerts();
       emit(AlertsLoaded(activeAlerts: result.alerts));
-    } catch (e) {
-      emit(AlertsError(errorMessage: e.toString()));
+    } catch (_) {
+      emit(AlertsError(errorMessage: 'Failed to load alerts.'));
     }
   }
 }

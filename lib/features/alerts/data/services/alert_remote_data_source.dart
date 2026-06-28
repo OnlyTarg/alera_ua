@@ -16,7 +16,7 @@ class AlertRemoteDataSource {
     );
 
     if (response.data == null) {
-      throw Exception('Response body is empty');
+      throw const EmptyResponseException();
     }
 
     return ActiveAlertDto.fromJson(response.data!);
@@ -28,9 +28,16 @@ class AlertRemoteDataSource {
       queryParameters: {'token': ApiConstants.apiToken},
     );
     if (response.data == null) {
-      throw Exception('Response body is empty');
+      throw const EmptyResponseException();
     }
     final status = jsonDecode(response.data!) as String;
     return status == 'A' || status == 'P';
   }
+}
+
+class EmptyResponseException implements Exception {
+  const EmptyResponseException();
+
+  @override
+  String toString() => 'Response body is empty';
 }

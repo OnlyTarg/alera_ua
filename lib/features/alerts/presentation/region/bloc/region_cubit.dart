@@ -13,8 +13,8 @@ class RegionCubit extends Cubit<RegionState> {
     try {
       final result = await _alertsRepository.getAlertByUid(regionUid);
       emit(RegionAlertsLoaded(regionUid: regionUid, hasAlertsInRegion: result));
-    } catch (e) {
-      emit(RegionAlertsError(errorMessage: e.toString()));
+    } catch (_) {
+      emit(RegionAlertsError(errorMessage: 'Failed to load region alerts.'));
     }
   }
 }
