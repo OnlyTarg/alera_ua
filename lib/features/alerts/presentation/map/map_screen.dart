@@ -1,4 +1,5 @@
 import 'package:alera_ua/common/constants/region_overlays.dart';
+import 'package:alera_ua/common/extensions/date_extensions.dart';
 import 'package:alera_ua/common/theme/app_colors.dart';
 import 'package:alera_ua/common/theme/app_paddings.dart';
 import 'package:alera_ua/common/theme/app_radius.dart';
@@ -82,6 +83,7 @@ class _MapScreenState extends State<MapScreen> {
                       itemBuilder: (context, index) {
                         final region = state.activeAlerts[index];
                         return Container(
+                          padding: AppPaddings.all12,
                           decoration: BoxDecoration(
                             color: AppColors.regionCardColor,
                             borderRadius: AppRadius.radiusSm,
@@ -93,19 +95,30 @@ class _MapScreenState extends State<MapScreen> {
                               ),
                             ],
                           ),
-                          child: ListTile(
-                            leading: const Icon(
-                              Icons.warning_rounded,
-                              color: AppColors.regionIconColor,
-                            ),
-                            title: Text(
-                              region.locationTitle.toString(),
-                              style: TextStyles.regionTitle,
-                            ),
-                            subtitle: Text(
-                              region.startedAt.toString(),
-                              style: TextStyles.regionSubtitle,
-                            ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.warning_rounded,
+                                color: AppColors.regionIconColor,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      region.locationTitle ?? '',
+                                      style: TextStyles.regionTitle,
+                                    ),
+                                    Text(
+                                      region.startedAt?.toAlertDate() ?? '',
+                                      style: TextStyles.regionSubtitle,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         );
                       },
