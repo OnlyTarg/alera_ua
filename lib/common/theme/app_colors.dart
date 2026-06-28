@@ -6,6 +6,10 @@ abstract final class AppColors {
 
   static const gradientMapBackgroundTopColor = Color(0xFF7EC8F2);
   static const gradientMapBackgroundBottomColor = Color(0xFFACDCF7);
+  static const alertGradientMapBackgroundTopColor = Color(0xFFA30000);
+  static const alertGradientMapBackgroundBottomColor = Color(0xFFFF2E2E);
+  static const safeGradientMapBackgroundTopColor = Color(0xFF01A558);
+  static const safeGradientMapBackgroundBottomColor = Color(0xFF7AFC68);
 
   static const appBarInitColor = Color(0xFFACDCF7);
   static const regionCardColor = Color(0xFFC4E6F9);

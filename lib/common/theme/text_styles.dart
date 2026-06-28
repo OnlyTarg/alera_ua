@@ -38,4 +38,10 @@ abstract final class TextStyles {
     fontWeight: FontWeight.w400,
     color: Colors.black,
   );
+
+  static TextStyle alertTitle = GoogleFonts.kameron(
+    fontSize: 20,
+    fontWeight: FontWeight.w400,
+    color: Colors.white,
+  );
 }

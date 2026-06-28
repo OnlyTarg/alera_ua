@@ -13,4 +13,12 @@ class AlertsRepositoryImpl implements AlertsRepository {
     final activeAlerts = await _alertRemoteDataSource.getActiveAlerts();
     return activeAlerts.toEntity();
   }
+
+  @override
+  Future<bool> getAlertByUid(int regionUid) async {
+    final hasAlertsInRegion = await _alertRemoteDataSource.getAlertByUid(
+      regionUid,
+    );
+    return hasAlertsInRegion;
+  }
 }

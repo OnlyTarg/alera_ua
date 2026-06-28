@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:alera_ua/common/constants/api_constants.dart';
 import 'package:alera_ua/features/alerts/data/dto/active_alert_dto.dart';
 import 'package:dio/dio.dart';
@@ -18,5 +20,17 @@ class AlertRemoteDataSource {
     }
 
     return ActiveAlertDto.fromJson(response.data!);
+  }
+
+  Future<bool> getAlertByUid(int regionUid) async {
+    final response = await _dio.get<String>(
+      '/v1/iot/active_air_raid_alerts/$regionUid.json',
+      queryParameters: {'token': ApiConstants.apiToken},
+    );
+    if (response.data == null) {
+      throw Exception('Response body is empty');
+    }
+    final status = jsonDecode(response.data!) as String;
+    return status == 'A' || status == 'P';
   }
 }

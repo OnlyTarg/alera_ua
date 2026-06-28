@@ -3,6 +3,7 @@ import 'package:alera_ua/features/alerts/data/repository/alerts_repository_impl.
 import 'package:alera_ua/features/alerts/data/services/alert_remote_data_source.dart';
 import 'package:alera_ua/features/alerts/domain/repository/alerts_repository.dart';
 import 'package:alera_ua/features/alerts/presentation/map/bloc/alerts_map_cubit.dart';
+import 'package:alera_ua/features/alerts/presentation/region/bloc/region_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -29,5 +30,6 @@ Future<void> setupDependencies() async {
     )
     ..registerFactory<AlertsMapCubit>(
       () => AlertsMapCubit(sl<AlertsRepository>()),
-    );
+    )
+    ..registerFactory<RegionCubit>(() => RegionCubit(sl<AlertsRepository>()));
 }

@@ -30,7 +30,7 @@ abstract final class RegionOverlays {
 
     'Львівська область': 'assets/images/Lvivska.png',
 
-    'Миколаївська область': 'assets/images/Mukolaivska.png',
+    'Миколаївська область': 'assets/images/Mukolayivska.png',
 
     'Одеська область': 'assets/images/Odeska.png',
 
